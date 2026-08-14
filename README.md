@@ -16,6 +16,17 @@ Natural-language rules files grow. Every line costs tokens in *every* session, a
 
 rulesmith is not a deterministic CLI — judging natural-language rules requires a model. The core is a platform-agnostic methodology prompt pack (`core/`), with a thin adapter for each platform.
 
+## Result on a real project
+
+A 130-line `AGENTS.md` on a production Umi 4 + React codebase, after `/rulesmith route`:
+
+| | Resident tokens | Enforcement |
+|---|---|---|
+| Before | ~3.5k | model's good behavior only |
+| After | **~0.9k (−74%)** | 2 rules hard-enforced (ESLint + PreToolUse hook), 4 on-demand files |
+
+Same rules, same semantics — a quarter of the context cost, with the enforceable parts actually enforced.
+
 ## Install
 
 ```sh
