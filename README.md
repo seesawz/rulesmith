@@ -1,41 +1,62 @@
 # rulesmith
 
-优化 agent 规则文件（CLAUDE.md / AGENTS.md）的提示词工具包，同时适配 Claude Code 与 Codex。
+Optimize agent rules files (CLAUDE.md / AGENTS.md) for **Claude Code** and **OpenAI Codex** — audit token waste, compress bloated rules, and migrate enforceable rules out of the prompt entirely.
 
-## 理念
+## Why
 
-规则分三类，各有最优载体：
+Natural-language rules files grow. Every line costs tokens in *every* session, and most rules don't belong in a prompt at all:
 
-| 类别 | 载体 | 上下文成本 | 执行率 |
-|------|------|-----------|--------|
-| 机器可强制 | hook / linter / CI | 0 token | 100% |
-| 每次会话必需 | 常驻主文件，压缩到最短 | 小 | 高 |
-| 其余 | 按需文件，主文件留索引 | 用到才付 | 用到才需要 |
+| Category | Best home | Context cost | Enforcement |
+|----------|-----------|--------------|-------------|
+| Machine-enforceable ("run tests before commit") | hook / linter / CI | 0 tokens | 100% |
+| Needed every session (role, output language) | main rules file, compressed | small | high |
+| Everything else (workflows, rare cases) | on-demand file + one-line index | paid only when used | only when needed |
 
-核心是一套与平台无关的方法论提示词（`core/`），两端各一个瘦适配器。
-不是确定性 CLI——优化自然语言规则需要模型判断。
+rulesmith is not a deterministic CLI — judging natural-language rules requires a model. The core is a platform-agnostic methodology prompt pack (`core/`), with a thin adapter for each platform.
 
-## 安装
+## Install
 
 ```sh
+git clone <this-repo> && cd rulesmith
 ./install.sh
 ```
 
-## 使用
+This writes the adapters into `~/.claude/skills/rulesmith/` and `~/.codex/prompts/rulesmith.md`, with the repo path baked in.
+
+## Usage
 
 ```text
-Claude Code:  /rulesmith audit|compress|route [文件]
-Codex:        /prompts:rulesmith audit|compress|route [文件]
+Claude Code:  /rulesmith audit|compress|route [file]
+Codex:        /prompts:rulesmith audit|compress|route [file]
 ```
 
-文件缺省时自动检测当前目录的 CLAUDE.md / AGENTS.md。
+File defaults to `./CLAUDE.md` or `./AGENTS.md` (auto-detected).
 
-## 三个模式
+## Modes
 
-- **audit**：只读分析。逐条分类、查重、查冲突、token 成本估算
-- **compress**：原地精简。保持语义重写，确认后写回
-- **route**：分类落地。生成 hook 草稿、拆出按需文件、生成 CLAUDE.md 与 AGENTS.md 双端同步
+**audit** — read-only analysis. Classifies every rule, detects duplicates/conflicts, estimates token cost:
 
-## 未做（需要时再加）
+```
+| # | Rule (summary)        | Line | Category | Issue            | Est. savings |
+|---|-----------------------|------|----------|------------------|--------------|
+| 1 | Run tests pre-commit  | 12   | hook     | enforceable      | ~40          |
+| 2 | Deploy checklist      | 30-80| on-demand| rarely needed    | ~600         |
+```
 
-精确 token 计数、插件市场打包、私有规则 DSL。
+**compress** — rewrites in the compressed style (imperative, one rule per line, examples over prose), preserving semantics. Shows the result and waits for confirmation before writing.
+
+**route** — full migration: generates hook config drafts (Claude Code `settings.json`; linter/CI suggestions for Codex, which has no hooks), splits low-frequency rules into `rules/*.md` with index lines, and produces a synced `CLAUDE.md` + `AGENTS.md` pair from a single source of truth.
+
+## Layout
+
+```
+core/methodology.md   # the shared brain: classification tree + compression spec
+core/modes/           # per-mode procedures (audit / compress / route)
+adapters/claude/      # Claude Code skill shim
+adapters/codex/       # Codex prompt shim
+install.sh
+```
+
+## Deliberately not included
+
+Exact token counting (order-of-magnitude estimates are enough), plugin-marketplace packaging, a custom rules DSL. Add when needed.
