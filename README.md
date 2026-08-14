@@ -1,5 +1,7 @@
 # rulesmith
 
+**[中文](README.zh-CN.md)** | English
+
 Optimize agent rules files (CLAUDE.md / AGENTS.md) for **Claude Code** and **OpenAI Codex** — audit token waste, compress bloated rules, and migrate enforceable rules out of the prompt entirely.
 
 ## Why
@@ -17,7 +19,7 @@ rulesmith is not a deterministic CLI — judging natural-language rules requires
 ## Install
 
 ```sh
-git clone <this-repo> && cd rulesmith
+git clone https://github.com/seesawz/rulesmith && cd rulesmith
 ./install.sh
 ```
 
