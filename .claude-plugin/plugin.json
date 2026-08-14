@@ -1,0 +1,8 @@
+{
+  "name": "rulesmith",
+  "version": "0.2.0",
+  "description": "Audit, compress & optimize CLAUDE.md / AGENTS.md rules files — cut token waste, migrate enforceable rules to hooks & linters",
+  "author": { "name": "seesawz" },
+  "license": "MIT",
+  "repository": "https://github.com/seesawz/rulesmith"
+}

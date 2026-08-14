@@ -5,10 +5,10 @@ description: 优化 agent 规则文件（CLAUDE.md / AGENTS.md）——审计 to
 
 # rulesmith
 
-1. 先读方法论：`{{ROOT}}/core/methodology.md`
-2. 解析 `$ARGUMENTS`：
+1. 先读方法论：`../../core/methodology.md`（相对本文件）
+2. 解析用户参数：
    - 第一个词 = 模式：`audit` | `compress` | `route`（缺省 `audit`）
    - 第二个词 = 目标文件（缺省：优先 `./CLAUDE.md`，其次 `./AGENTS.md`）
-3. 读 `{{ROOT}}/core/modes/<模式>.md` 并严格执行
+3. 读 `../../core/modes/<模式>.md`（相对本文件）并严格执行
 
 模式未知时列出三种模式及用途，停止。

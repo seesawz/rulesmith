@@ -29,12 +29,19 @@ rulesmith 不是确定性 CLI——判断自然语言规则需要模型。核心
 
 ## 安装
 
+**Claude Code** —— 通过插件市场一键安装：
+
+```text
+/plugin marketplace add seesawz/rulesmith
+/plugin install rulesmith@rulesmith
+```
+
+**Codex** —— 无插件系统，拷贝 prompt 安装（仓库路径自动写入）：
+
 ```sh
 git clone https://github.com/seesawz/rulesmith && cd rulesmith
 ./install.sh
 ```
-
-安装会把适配器写入 `~/.claude/skills/rulesmith/` 与 `~/.codex/prompts/rulesmith.md`，并把仓库路径写入其中。
 
 ## 使用
 
@@ -63,11 +70,12 @@ Codex:        /prompts:rulesmith audit|compress|route [文件]
 ## 目录结构
 
 ```
+.claude-plugin/       # 插件 + 市场清单（Claude Code）
+skills/rulesmith/     # Claude Code skill 适配器（相对引用 ../../core）
+codex/prompts/        # Codex prompt 适配器（由 install.sh 安装）
 core/methodology.md   # 共享大脑：分类决策树 + 压缩规范
 core/modes/           # 各模式执行流程（audit / compress / route）
-adapters/claude/      # Claude Code skill 适配器
-adapters/codex/       # Codex prompt 适配器
-install.sh
+install.sh            # Codex 端安装脚本
 ```
 
 ## 明确不做

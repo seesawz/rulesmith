@@ -1,0 +1,12 @@
+{
+  "name": "rulesmith",
+  "owner": { "name": "seesawz" },
+  "plugins": [
+    {
+      "name": "rulesmith",
+      "source": "./",
+      "description": "Audit, compress & optimize CLAUDE.md / AGENTS.md rules files — cut token waste, migrate enforceable rules to hooks & linters",
+      "version": "0.2.0"
+    }
+  ]
+}

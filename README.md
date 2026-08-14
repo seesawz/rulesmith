@@ -29,12 +29,19 @@ Same rules, same semantics — a quarter of the context cost, with the enforceab
 
 ## Install
 
+**Claude Code** — install as a plugin from the marketplace:
+
+```text
+/plugin marketplace add seesawz/rulesmith
+/plugin install rulesmith@rulesmith
+```
+
+**Codex** — no plugin system, so copy the prompt (repo path baked in):
+
 ```sh
 git clone https://github.com/seesawz/rulesmith && cd rulesmith
 ./install.sh
 ```
-
-This writes the adapters into `~/.claude/skills/rulesmith/` and `~/.codex/prompts/rulesmith.md`, with the repo path baked in.
 
 ## Usage
 
@@ -63,11 +70,12 @@ File defaults to `./CLAUDE.md` or `./AGENTS.md` (auto-detected).
 ## Layout
 
 ```
+.claude-plugin/       # plugin + marketplace manifests (Claude Code)
+skills/rulesmith/     # Claude Code skill shim (references ../../core)
+codex/prompts/        # Codex prompt shim (installed by install.sh)
 core/methodology.md   # the shared brain: classification tree + compression spec
 core/modes/           # per-mode procedures (audit / compress / route)
-adapters/claude/      # Claude Code skill shim
-adapters/codex/       # Codex prompt shim
-install.sh
+install.sh            # Codex-side installer
 ```
 
 ## Deliberately not included
